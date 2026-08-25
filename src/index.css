@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream-50: #FFFDF9;
+  --color-cream-100: #FDF6EC;
+  --color-cream-200: #F7EBDC;
+  --color-cream-300: #EED6BC;
+  --color-cream-900: #3E2723;
+
+  --color-blush-50: #FFF5F5;
+  --color-blush-100: #FBE2E0;
+  --color-blush-200: #F4C7C3;
+  --color-blush-300: #E89E98;
+  --color-blush-500: #D9736A;
+
+  --color-honey-100: #F5E3D3;
+  --color-honey-300: #E4B68D;
+  --color-honey-400: #DDA15E;
+  --color-honey-500: #C08552;
+  --color-honey-600: #A36836;
+  --color-honey-900: #3E2723;
+
+  --color-chocolate-500: #6D4C41;
+  --color-chocolate-700: #4E342E;
+  --color-chocolate-800: #5C3A21;
+  --color-chocolate-900: #3E2723;
+  --color-chocolate-950: #261714;
+
+  --color-gold-300: #F4D068;
+  --color-gold-400: #E9C46A;
+  --color-gold-500: #D4AF37;
+  --color-gold-600: #B89320;
+  --color-gold-700: #947313;
+
+  --font-serif: 'Fraunces', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Poppins', 'Quicksand', sans-serif;
+
+  --shadow-soft: 0 8px 30px rgba(62, 39, 35, 0.06);
+  --shadow-soft-lg: 0 14px 40px rgba(62, 39, 35, 0.10);
+  --shadow-hover: 0 20px 45px rgba(62, 39, 35, 0.14);
+  --shadow-glow: 0 0 25px rgba(244, 199, 195, 0.6);
+  --shadow-gold-glow: 0 6px 25px rgba(212, 175, 55, 0.35);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    background-color: #FDF6EC;
+    color: #3E2723;
+    font-family: 'Poppins', 'Quicksand', sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: 'Fraunces', 'Playfair Display', Georgia, serif;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FDF6EC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E89E98;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D9736A;
+}
+
+/* Custom glassmorphism utilities */
+.glass-panel {
+  background: rgba(255, 253, 249, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(244, 199, 195, 0.3);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #D4AF37 0%, #E9C46A 50%, #C08552 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.rose-gradient-bg {
+  background: linear-gradient(135deg, #FBE2E0 0%, #FDF6EC 100%);
+}
+
+/* 3D Transform & Depth Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.perspective-2000 {
+  perspective: 2000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.translate-z-10 {
+  transform: translateZ(10px);
+}
+
+.translate-z-20 {
+  transform: translateZ(20px);
+}
+
+.translate-z-30 {
+  transform: translateZ(30px);
+}
+
+.translate-z-40 {
+  transform: translateZ(40px);
+}
+
+.shadow-3d {
+  box-shadow: 0 15px 35px -5px rgba(62, 39, 35, 0.15), 0 5px 15px -3px rgba(192, 133, 82, 0.2);
+}
+
+.shadow-3d-lg {
+  box-shadow: 0 25px 50px -12px rgba(62, 39, 35, 0.22), 0 10px 25px -5px rgba(212, 175, 55, 0.25);
+}
+
+.shadow-3d-hover:hover {
+  box-shadow: 0 30px 60px -15px rgba(62, 39, 35, 0.25), 0 15px 30px -5px rgba(217, 115, 106, 0.3);
+}
+
+/* 3D Animations */
+@keyframes float3d {
+  0%, 100% {
+    transform: translateY(0px) rotateX(0deg) rotateY(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotateX(4deg) rotateY(-4deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(244, 199, 195, 0.4), 0 0 40px rgba(212, 175, 55, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(244, 199, 195, 0.8), 0 0 60px rgba(212, 175, 55, 0.4);
+  }
+}
+
+@keyframes shine3d {
+  0% {
+    transform: translateX(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(200%) rotate(45deg);
+  }
+}
+
+.animate-float-3d {
+  animation: float3d 6s ease-in-out infinite;
+}
+
+.animate-glow-3d {
+  animation: pulseGlow 3.5s infinite;
+}
+
+.shine-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-effect::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%) rotate(45deg);
+  transition: transform 0.8s ease;
+}
+
+.shine-effect:hover::after {
+  transform: translateX(100%) rotate(45deg);
+}
+
