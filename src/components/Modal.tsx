@@ -40,7 +40,7 @@ export const Modal: React.FC<ModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+    <div className="fixed inset-0 z-[110] flex items-center justify-center p-3 sm:p-6">
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-chocolate-950/60 backdrop-blur-sm transition-opacity animate-fade-in"
@@ -50,9 +50,9 @@ export const Modal: React.FC<ModalProps> = ({
       {/* Content Container */}
       <div className={`relative w-full ${maxWidths[maxWidth]} bg-cream-50 rounded-3xl shadow-2xl border border-blush-200 z-10 overflow-hidden animate-slide-up`}>
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-blush-100">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-blush-100">
           {title ? (
-            <h3 className="text-xl font-heading font-semibold text-chocolate-900">{title}</h3>
+            <h3 className="text-lg sm:text-xl font-heading font-semibold text-chocolate-900">{title}</h3>
           ) : <div />}
           <button
             onClick={onClose}
@@ -63,7 +63,7 @@ export const Modal: React.FC<ModalProps> = ({
         </div>
 
         {/* Body */}
-        <div className="p-6 max-h-[80vh] overflow-y-auto">
+        <div className="p-4 sm:p-6 max-h-[82vh] overflow-y-auto">
           {children}
         </div>
       </div>

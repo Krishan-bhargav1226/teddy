@@ -45,12 +45,16 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    max-width: 100vw;
+    overflow-x: hidden;
   }
   
   body {
     background-color: #FDF6EC;
     color: #3E2723;
     font-family: 'Poppins', 'Quicksand', sans-serif;
+    max-width: 100vw;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4, .font-heading {

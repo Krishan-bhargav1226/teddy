@@ -12,7 +12,8 @@ import { useCartStore } from '../store/cartStore';
 import { useWishlistStore } from '../store/wishlistStore';
 import { useToast } from '../components/Toast';
 import { triggerAddToCartConfetti } from '../utils/confetti';
-import { Heart, ShoppingBag, Zap, MapPin } from 'lucide-react';
+import { Heart, ShoppingBag, Zap, MapPin, Tag, MessageCircle } from 'lucide-react';
+import { openWhatsAppOrder } from '../utils/whatsapp';
 
 export const ProductDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -168,6 +169,20 @@ export const ProductDetail: React.FC = () => {
             </div>
           </div>
 
+          {/* Prominent GIFT10 Coupon Card */}
+          <div className="p-3 bg-gradient-to-r from-amber-400 via-gold-400 to-amber-400 rounded-2xl text-chocolate-950 flex items-center justify-between shadow-sm border border-gold-300">
+            <div className="flex items-center gap-2">
+              <Tag className="w-4 h-4 text-chocolate-950 fill-chocolate-950 shrink-0" />
+              <div>
+                <span className="text-xs font-heading font-extrabold block">Extra 10% OFF with Coupon: GIFT10</span>
+                <span className="text-[10px] font-semibold text-chocolate-900">Valid on all sizes & combo offers</span>
+              </div>
+            </div>
+            <span className="text-[11px] font-bold bg-chocolate-950 text-gold-300 px-2.5 py-1 rounded-xl shrink-0">
+              Code: GIFT10
+            </span>
+          </div>
+
           {/* Short Description */}
           <p className="text-xs sm:text-sm text-chocolate-700 leading-relaxed">
             {product.description}
@@ -202,33 +217,44 @@ export const ProductDetail: React.FC = () => {
                 </button>
               </div>
             </div>
-
-
           </div>
 
+          {/* Action CTAs: Add to Cart, Buy Now, & Direct WhatsApp Order */}
+          <div className="space-y-2.5 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <Button
+                variant="blush"
+                size="lg"
+                onClick={handleAddToCart}
+                leftIcon={<ShoppingBag className="w-5 h-5 text-chocolate-900" />}
+                className="w-full text-xs font-bold"
+              >
+                Add to Cart
+              </Button>
 
+              <Button
+                variant="gold"
+                size="lg"
+                onClick={handleBuyNow}
+                leftIcon={<Zap className="w-5 h-5 text-chocolate-900" />}
+                className="w-full text-xs font-bold shadow-gold-glow"
+              >
+                Buy Now (Cart Checkout)
+              </Button>
+            </div>
 
-          {/* Standard E-Commerce CTAs */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-            <Button
-              variant="blush"
-              size="lg"
-              onClick={handleAddToCart}
-              leftIcon={<ShoppingBag className="w-5 h-5 text-chocolate-900" />}
-              className="w-full"
+            {/* Direct WhatsApp Instant Buy Button */}
+            <button
+              type="button"
+              onClick={() => {
+                const discount = Math.round(currentPrice * 0.10);
+                openWhatsAppOrder(product, selectedVariant, quantity, undefined, 'GIFT10', discount);
+              }}
+              className="w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition-all transform active:scale-98 cursor-pointer"
             >
-              Add to Cart
-            </Button>
-
-            <Button
-              variant="gold"
-              size="lg"
-              onClick={handleBuyNow}
-              leftIcon={<Zap className="w-5 h-5 text-chocolate-900" />}
-              className="w-full shadow-gold-glow"
-            >
-              Buy Now
-            </Button>
+              <MessageCircle className="w-5 h-5 fill-white" />
+              <span>Instant Order via WhatsApp (Code GIFT10 Applied)</span>
+            </button>
           </div>
 
           {/* Delivery Pincode Checker */}

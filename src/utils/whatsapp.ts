@@ -18,39 +18,72 @@ export interface WhatsAppCheckoutPayload {
   deliveryPreference?: string;
   giftMessage?: string;
   isGiftWrapped?: boolean;
+  appliedCouponCode?: string;
+  discountAmount?: number;
+  orderId?: string;
 }
 
 export const generateWhatsAppCheckoutUrl = (
   payload: WhatsAppCheckoutPayload,
   phoneNumber: string = WHATSAPP_PHONE_NUMBER
 ): string => {
-  const { product, variant, quantity, customerName, customerPhone, address, deliveryPreference, giftMessage, isGiftWrapped } = payload;
+  const {
+    product,
+    variant,
+    quantity,
+    customerName,
+    customerPhone,
+    address,
+    deliveryPreference,
+    giftMessage,
+    isGiftWrapped,
+    appliedCouponCode,
+    discountAmount = 0,
+    orderId
+  } = payload;
+
   const selectedVariant = variant || (product.variants ? product.variants[0] : undefined);
   const productId = selectedVariant ? selectedVariant.id : product.id;
-  const price = selectedVariant ? selectedVariant.price : product.price;
+  const unitPrice = selectedVariant ? selectedVariant.price : product.price;
   const sizeName = selectedVariant ? selectedVariant.name : product.sizeText;
-  const grandTotal = price * quantity + (isGiftWrapped ? 99 : 0);
+  
+  const subtotal = unitPrice * quantity;
+  const giftWrapFee = isGiftWrapped ? 99 : 0;
+  const finalTotal = Math.max(0, subtotal - discountAmount + giftWrapFee);
+  const formattedOrderId = orderId || `ORD-${Math.floor(100000 + Math.random() * 900000)}`;
 
   const messageLines = [
-    `🎁 *GIFTS AND GREETINGS (DELHI, INDIA)*`,
-    `🧸 *NEW TEDDY BEAR ORDER*`,
-    `----------------------------------------`,
-    `🆔 *Internal Product ID*: \`${productId}\``,
-    `🧸 *Model*: *${product.name}*`,
-    `📏 *Size / Style*: *${sizeName}*`,
-    `🎨 *Color*: ${product.color}`,
-    `🔢 *Quantity*: ${quantity}`,
-    `💰 *Price*: *${formatPrice(grandTotal)}*`,
-    product.isCoupleOffer ? `💖 *Special Offer*: FREE Premium Heart Pillow Included!` : '',
-    `----------------------------------------`,
-    `👤 *Customer Name*: ${customerName}`,
-    `📞 *WhatsApp / Phone*: ${customerPhone}`,
-    `📍 *Delivery Address*: ${address.street}, ${address.city}, ${address.state} - ${address.pincode}`,
-    deliveryPreference ? `🚚 *Delivery Preference*: ${deliveryPreference}` : '',
-    giftMessage ? `💌 *Greeting Card Note*: ${giftMessage}` : '',
-    isGiftWrapped ? `🎁 *Gift Ribbon Packaging*: Yes` : '',
-    `----------------------------------------`,
-    `Please confirm order availability and send payment UPI / QR link for dispatch!`
+    `✨ *GIFTS & GREETINGS (DELHI, INDIA)* 🧸`,
+    `📍 *Sadar Bazar Delhi Wholesale & Boutique Hub*`,
+    `━━━━━━━━━━━━━━━━━━━━━━━`,
+    `🛍️ *NEW TEDDY BEAR ORDER*`,
+    `🆔 *Order Ref*: \`#${formattedOrderId}\``,
+    `━━━━━━━━━━━━━━━━━━━━━━━`,
+    `📦 *ITEM DETAILS*:`,
+    `• *Model*: ${product.name}`,
+    `• *Item Code*: \`${productId}\``,
+    `• *Size / Height*: ${sizeName}`,
+    `• *Color*: ${product.color}`,
+    `• *Quantity*: ${quantity} unit(s)`,
+    `• *Unit Price*: ${formatPrice(unitPrice)}`,
+    product.isCoupleOffer ? `• 💖 *Special Offer*: FREE Premium Heart Pillow Included!` : '',
+    `━━━━━━━━━━━━━━━━━━━━━━━`,
+    `💰 *BILLING SUMMARY*:`,
+    `• Item Subtotal: ${formatPrice(subtotal)}`,
+    appliedCouponCode ? `• 🏷️ Coupon Applied (\`${appliedCouponCode}\`): -${formatPrice(discountAmount)}` : '',
+    isGiftWrapped ? `• 🎁 Boutique Satin Gift Wrap: +${formatPrice(99)}` : '',
+    `⭐ *GRAND TOTAL PAYABLE*: *${formatPrice(finalTotal)}*`,
+    `━━━━━━━━━━━━━━━━━━━━━━━`,
+    `👤 *CUSTOMER DELIVERY ADDRESS*:`,
+    `• *Name*: ${customerName}`,
+    `• *Mobile*: ${customerPhone}`,
+    `• *Address*: ${address.street}, ${address.city}, ${address.state} - ${address.pincode}`,
+    deliveryPreference ? `• 🚚 *Shipping Mode*: ${deliveryPreference}` : '',
+    giftMessage ? `• 💌 *Greeting Card Note*: "${giftMessage}"` : '',
+    isGiftWrapped ? `• 🎁 *Gift Wrapped*: Yes (Satin Ribbon & Sealed Box)` : '',
+    `━━━━━━━━━━━━━━━━━━━━━━━`,
+    `🙏 *Thank you for shopping with Gifts & Greetings Delhi!*`,
+    `⚡ *Please confirm item availability and send payment UPI / QR code for fast dispatch.*`
   ].filter(Boolean);
 
   return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(messageLines.join('\n'))}`;
@@ -65,7 +98,9 @@ export const openWhatsAppOrder = (
   product: Product,
   variant?: ProductVariant,
   quantity: number = 1,
-  userNote?: string
+  userNote?: string,
+  appliedCouponCode?: string,
+  discountAmount?: number
 ) => {
   openWhatsAppCheckout({
     product,
@@ -79,6 +114,9 @@ export const openWhatsAppOrder = (
       state: 'Delhi',
       pincode: '110006'
     },
-    giftMessage: userNote
+    giftMessage: userNote,
+    appliedCouponCode,
+    discountAmount
   });
 };
+

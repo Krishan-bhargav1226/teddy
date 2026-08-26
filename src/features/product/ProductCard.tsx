@@ -124,27 +124,27 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
         </div>
 
         {/* Card Details */}
-        <div className="p-4 space-y-2">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-semibold text-honey-600 uppercase tracking-wider">
+        <div className="p-3 sm:p-4 space-y-1.5 sm:space-y-2">
+          <div className="flex items-center justify-between gap-1">
+            <span className="text-[10px] sm:text-[11px] font-semibold text-honey-600 uppercase tracking-wider truncate">
               {product.sizeText} ({product.color})
             </span>
             <Rating rating={product.rating} showCount={false} size="sm" />
           </div>
 
           <Link to={`/product/${product.slug}`} className="block">
-            <h3 className="font-heading font-semibold text-sm sm:text-base text-chocolate-900 line-clamp-1 group-hover:text-honey-600 transition-colors">
+            <h3 className="font-heading font-semibold text-xs sm:text-base text-chocolate-900 line-clamp-1 group-hover:text-honey-600 transition-colors">
               {product.name}
             </h3>
           </Link>
 
-          <p className="text-xs text-chocolate-600 line-clamp-2 leading-relaxed">
+          <p className="text-[11px] sm:text-xs text-chocolate-600 line-clamp-2 leading-relaxed hidden xs:block">
             {product.shortDescription}
           </p>
 
-          <div className="pt-1 flex items-center justify-between">
-            <PriceTag price={product.price} originalPrice={product.originalPrice} size="md" />
-            <span className="text-[10px] text-emerald-700 font-semibold bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+          <div className="pt-1 flex items-center justify-between gap-1 flex-wrap">
+            <PriceTag price={product.price} originalPrice={product.originalPrice} size="sm" />
+            <span className="text-[9px] sm:text-[10px] text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 shrink-0">
               Delhi Stock
             </span>
           </div>
@@ -152,26 +152,28 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
       </div>
 
       {/* Action Buttons: Add to Cart & Buy Now */}
-      <div className="p-4 pt-0 space-y-2 mt-2">
-        <Button
-          variant="gold"
-          size="sm"
-          onClick={handleBuyNow}
-          leftIcon={<ShoppingBag className="w-3.5 h-3.5 text-chocolate-900" />}
-          className="w-full text-xs font-semibold shadow-gold-glow"
-        >
-          Buy Now
-        </Button>
+      <div className="p-3 sm:p-4 pt-0 space-y-1.5 sm:space-y-2 mt-1 sm:mt-2">
+        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-1">
+          <Button
+            variant="gold"
+            size="sm"
+            onClick={handleBuyNow}
+            leftIcon={<ShoppingBag className="w-3.5 h-3.5 text-chocolate-900 shrink-0" />}
+            className="w-full text-[11px] sm:text-xs font-bold shadow-gold-glow py-1.5 sm:py-2 px-1"
+          >
+            Buy Now
+          </Button>
 
-        <Button
-          variant="blush"
-          size="sm"
-          onClick={handleAddToCart}
-          leftIcon={<ShoppingBag className="w-3.5 h-3.5 text-chocolate-900" />}
-          className="w-full text-xs font-semibold"
-        >
-          Add to Cart
-        </Button>
+          <Button
+            variant="blush"
+            size="sm"
+            onClick={handleAddToCart}
+            leftIcon={<ShoppingBag className="w-3.5 h-3.5 text-chocolate-900 shrink-0" />}
+            className="w-full text-[11px] sm:text-xs font-bold py-1.5 sm:py-2 px-1"
+          >
+            Add
+          </Button>
+        </div>
       </div>
     </div>
   );

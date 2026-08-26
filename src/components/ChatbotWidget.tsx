@@ -100,8 +100,8 @@ export const ChatbotWidget: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
-      
+    <div className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40">
+
       {/* Floating Chat Trigger Button */}
       {!isOpen && (
         <button
@@ -120,7 +120,7 @@ export const ChatbotWidget: React.FC = () => {
       {/* Chat Window Panel */}
       {isOpen && (
         <div className="w-[340px] sm:w-[380px] bg-cream-50 rounded-3xl shadow-2xl border-2 border-blush-200 overflow-hidden flex flex-col h-[500px] animate-slide-up">
-          
+
           {/* Chat Header */}
           <div className="bg-gradient-to-r from-chocolate-900 via-honey-900 to-chocolate-900 text-cream-50 p-4 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
@@ -151,11 +151,10 @@ export const ChatbotWidget: React.FC = () => {
                 className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
               >
                 <div
-                  className={`p-3 rounded-2xl max-w-[85%] whitespace-pre-line leading-relaxed shadow-sm ${
-                    msg.sender === 'user'
+                  className={`p-3 rounded-2xl max-w-[85%] whitespace-pre-line leading-relaxed shadow-sm ${msg.sender === 'user'
                       ? 'bg-honey-500 text-white rounded-br-none font-medium'
                       : 'bg-white text-chocolate-900 border border-blush-200 rounded-bl-none'
-                  }`}
+                    }`}
                 >
                   {msg.text}
                 </div>

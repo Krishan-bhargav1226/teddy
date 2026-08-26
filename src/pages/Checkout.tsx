@@ -42,7 +42,7 @@ type CheckoutFormData = z.infer<typeof checkoutSchema>;
 
 export const Checkout: React.FC = () => {
   const navigate = useNavigate();
-  const { items, getSubtotal, getDiscount, getItemCount, clearCart } = useCartStore();
+  const { items, getSubtotal, getDiscount, getItemCount, clearCart, appliedCoupon } = useCartStore();
   const { selectedCourier, setSelectedCourier, setLastPlacedOrder } = useCheckoutStore();
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -110,6 +110,9 @@ export const Checkout: React.FC = () => {
       addressType: 'home' as const,
     };
 
+    const randomNum = Math.floor(100000 + Math.random() * 900000);
+    const orderId = `ORD-2026-${randomNum}`;
+
     const payload = {
       items,
       customerName: data.fullName,
@@ -123,11 +126,13 @@ export const Checkout: React.FC = () => {
       deliveryPreference: `${activeCourier.name} (${formatPrice(activeCourier.price)})`,
       giftMessage: data.giftMessage,
       isGiftWrapped: data.isGiftWrapped,
+      appliedCouponCode: appliedCoupon ? appliedCoupon.code : undefined,
+      discountAmount: discount,
+      orderId,
     };
 
-    const randomNum = Math.floor(100000 + Math.random() * 900000);
     const mockOrder: Order = {
-      id: `ORD-2026-${randomNum}`,
+      id: orderId,
       createdAt: new Date().toISOString(),
       items: [...items],
       shippingAddress: address,
@@ -268,7 +273,7 @@ export const Checkout: React.FC = () => {
                   )}
                 </div>
 
-                <div className="grid grid-cols-3 gap-2.5">
+                <div className="grid grid-cols-1 xs:grid-cols-3 gap-2.5">
                   <div>
                     <label className="block text-xs font-medium text-chocolate-700 mb-1">
                       City *

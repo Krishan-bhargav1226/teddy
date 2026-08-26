@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { X, Trash2, Plus, Minus, ShoppingBag, Gift, ArrowRight, Tag, Check } from 'lucide-react';
+import { X, Trash2, Plus, Minus, ShoppingBag, Gift, ArrowRight, Tag, Check, Sparkles } from 'lucide-react';
 import { useCartStore } from '../../store/cartStore';
 import { formatPrice } from '../../utils/formatters';
 import { Button } from '../../components/Button';
@@ -8,7 +8,7 @@ import { Button } from '../../components/Button';
 export const CartDrawer: React.FC = () => {
   const navigate = useNavigate();
   const [couponInput, setCouponInput] = useState('');
-  
+
   const {
     items,
     isDrawerOpen,
@@ -63,7 +63,7 @@ export const CartDrawer: React.FC = () => {
 
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
         <div className="w-screen max-w-md bg-cream-50 shadow-2xl border-l border-blush-200 flex flex-col justify-between animate-slide-up">
-          
+
           {/* Header */}
           <div className="p-6 border-b border-blush-200 flex items-center justify-between bg-white/60">
             <div className="flex items-center gap-2.5">
@@ -202,6 +202,20 @@ export const CartDrawer: React.FC = () => {
                     <span>Have a Promo Code?</span>
                   </span>
 
+                  {!appliedCoupon && (
+                    <button
+                      type="button"
+                      onClick={() => applyCoupon('GIFT10')}
+                      className="w-full p-2 bg-gradient-to-r from-amber-400 to-gold-400 hover:from-amber-500 hover:to-gold-500 rounded-xl text-chocolate-950 flex items-center justify-between text-xs font-bold shadow-sm transition-all cursor-pointer border border-gold-300"
+                    >
+                      <div className="flex items-center gap-1.5">
+                        <Sparkles className="w-3.5 h-3.5 text-chocolate-950" />
+                        <span>Tap to Apply <strong className="font-mono underline">GIFT10</strong> (10% OFF)</span>
+                      </div>
+                      <span className="bg-chocolate-950 text-gold-300 text-[10px] px-2 py-0.5 rounded-md">Apply</span>
+                    </button>
+                  )}
+
                   {appliedCoupon ? (
                     <div className="flex items-center justify-between p-2.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs">
                       <div className="flex items-center gap-2 text-emerald-800">
@@ -217,7 +231,7 @@ export const CartDrawer: React.FC = () => {
                       </button>
                     </div>
                   ) : (
-                    <form onSubmit={handleApplyCoupon} className="flex gap-2">
+                    <form onSubmit={handleApplyCoupon} className="flex gap-2 pt-0.5">
                       <input
                         type="text"
                         placeholder="e.g. GIFT10"

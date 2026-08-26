@@ -208,6 +208,21 @@ export const Cart: React.FC = () => {
               <span>Promo Code</span>
             </label>
 
+            {/* Prominent GIFT10 Suggestion Card */}
+            {!appliedCoupon && (
+              <button
+                type="button"
+                onClick={() => applyCoupon('GIFT10')}
+                className="w-full p-2.5 bg-gradient-to-r from-amber-400 to-gold-400 hover:from-amber-500 hover:to-gold-500 rounded-2xl text-chocolate-950 flex items-center justify-between text-xs font-bold shadow-sm transition-all cursor-pointer border border-gold-300"
+              >
+                <div className="flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-chocolate-950" />
+                  <span>Use Recommended: <strong className="font-mono underline">GIFT10</strong> (10% OFF)</span>
+                </div>
+                <span className="bg-chocolate-950 text-gold-300 text-[10px] px-2 py-0.5 rounded-lg">Apply 1-Tap</span>
+              </button>
+            )}
+
             {appliedCoupon ? (
               <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center justify-between text-xs">
                 <div>
@@ -222,7 +237,7 @@ export const Cart: React.FC = () => {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleApplyCoupon} className="flex gap-2">
+              <form onSubmit={handleApplyCoupon} className="flex gap-2 pt-1">
                 <input
                   type="text"
                   placeholder="Code (e.g. GIFT10)"

@@ -141,8 +141,13 @@ export const Shop: React.FC = () => {
           Teddy Bear Collection
         </h1>
         <p className="text-xs sm:text-sm text-chocolate-600">
-          Browse unique teddy bear models from 10" mini huggers to 60" mammoth giant bears. Every model includes a unique WhatsApp product ID!
+          Browse unique teddy bear models from 1ft mini huggers to 8ft mammoth giant bears. Every model includes a unique WhatsApp product ID!
         </p>
+
+        {/* Prominent GIFT10 Offer Badge */}
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-gradient-to-r from-amber-400 via-gold-400 to-amber-400 text-chocolate-950 text-xs font-bold shadow-md border border-gold-300 mt-2">
+          <span>🎉 Special Offer: Use Coupon <strong className="font-mono bg-chocolate-950 text-gold-300 px-2 py-0.5 rounded-lg text-xs">GIFT10</strong> for 10% OFF!</span>
+        </div>
       </div>
 
       {/* Category Pill Tabs */}

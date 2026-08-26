@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Gift, Sparkles, ArrowRight, Star, MessageCircle, Zap } from 'lucide-react';
-import { PRODUCTS, CATEGORIES } from '../data/products';
+import { PRODUCTS } from '../data/products';
 import { ProductGrid } from '../features/product/ProductGrid';
 import { Button } from '../components/Button';
 import { Badge } from '../components/Badge';
@@ -120,46 +120,41 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* 2. CATEGORY TILES SECTION WITH 3D CARDS */}
-      <section className="space-y-8">
-        <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="text-xs font-bold uppercase tracking-widest text-honey-600">Teddy Bear Styles</span>
-          <h2 className="text-3xl font-heading font-bold text-chocolate-900">Choose Your Favorite Bear Design</h2>
-          <p className="text-xs sm:text-sm text-chocolate-600">From giant 8ft life-size bears to romantic heart pillows and costume scholars.</p>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-          {CATEGORIES.map((cat) => (
-            <div key={cat.id} className="h-full">
-              <Link
-                to={`/shop?category=${cat.id}`}
-                className="group relative rounded-3xl overflow-hidden shadow-3d hover:shadow-3d-lg transition-all duration-300 bg-white border border-blush-200 flex flex-col h-full"
-              >
-                <div className="aspect-[4/3] overflow-hidden bg-cream-100 relative">
-                  <img
-                    src={cat.image}
-                    alt={cat.name}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                  <div className="absolute top-3 left-3 w-9 h-9 rounded-full bg-white/95 backdrop-blur-md flex items-center justify-center text-base shadow-sm translate-z-20">
-                    {cat.icon}
-                  </div>
-                </div>
-                <div className="p-4 text-center flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3 className="font-heading font-semibold text-sm text-chocolate-900 group-hover:text-honey-600 transition-colors">
-                      {cat.name}
-                    </h3>
-                    <p className="text-[11px] text-chocolate-500 mt-1 line-clamp-2">
-                      {cat.description}
-                    </p>
-                  </div>
-                </div>
-              </Link>
+      {/* PROMINENT GIFT10 COUPON PROMO BANNER */}
+      <section className="bg-gradient-to-r from-amber-500 via-gold-400 to-amber-500 rounded-3xl p-5 sm:p-7 shadow-lg border-2 border-gold-300 relative overflow-hidden">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-chocolate-950 relative z-10">
+          <div className="flex items-center gap-3 text-center sm:text-left">
+            <div className="w-12 h-12 rounded-2xl bg-chocolate-950 text-gold-300 flex items-center justify-center text-2xl shrink-0 shadow-md">
+              🎁
             </div>
-          ))}
+            <div>
+              <div className="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
+                <span className="bg-chocolate-950 text-gold-300 text-xs font-mono font-extrabold px-3 py-1 rounded-lg uppercase tracking-wider">
+                  COUPON: GIFT10
+                </span>
+                <span className="text-xs font-bold bg-white/70 text-chocolate-900 px-2.5 py-0.5 rounded-full">
+                  10% Flat Savings
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm font-medium text-chocolate-950 mt-1">
+                Apply coupon code <strong className="font-mono text-chocolate-950 font-bold">GIFT10</strong> at checkout for instant 10% discount on any teddy bear or gift item!
+              </p>
+            </div>
+          </div>
+
+          <button
+            onClick={() => {
+              navigate('/shop');
+            }}
+            className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-chocolate-950 hover:bg-chocolate-900 text-gold-300 font-bold text-xs shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+          >
+            <Sparkles className="w-4 h-4 text-gold-400" />
+            <span>Shop & Claim 10% OFF</span>
+          </button>
         </div>
       </section>
+
+
 
       {/* 3. SIZE FINDER ASSISTANT WITH 3D CARD */}
       <section className="bg-white rounded-3xl p-6 sm:p-10 border border-blush-200 shadow-3d">

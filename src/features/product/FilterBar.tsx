@@ -55,9 +55,9 @@ export const FilterBar: React.FC<FilterBarProps> = ({
         </div>
 
         {/* Sort & Price Filter Controls */}
-        <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 w-full md:w-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full md:w-auto">
           {/* Price Slider */}
-          <div className="flex items-center gap-2 bg-cream-50 px-3.5 py-2 rounded-2xl border border-blush-200 text-xs w-full sm:w-auto">
+          <div className="flex items-center justify-between gap-2 bg-cream-50 px-3.5 py-2 rounded-2xl border border-blush-200 text-xs w-full">
             <SlidersHorizontal className="w-3.5 h-3.5 text-honey-600 shrink-0" />
             <span className="text-chocolate-700 whitespace-nowrap">Max: <strong>{formatPrice(maxPrice)}</strong></span>
             <input
@@ -67,17 +67,17 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               step="100"
               value={maxPrice}
               onChange={(e) => onMaxPriceChange(Number(e.target.value))}
-              className="w-24 accent-honey-500 cursor-pointer"
+              className="w-20 sm:w-24 accent-honey-500 cursor-pointer"
             />
           </div>
 
           {/* Sort Selector */}
-          <div className="flex items-center gap-2 bg-cream-50 px-3.5 py-2 rounded-2xl border border-blush-200 text-xs w-full sm:w-auto">
+          <div className="flex items-center justify-between gap-2 bg-cream-50 px-3.5 py-2 rounded-2xl border border-blush-200 text-xs w-full">
             <ArrowUpDown className="w-3.5 h-3.5 text-honey-600 shrink-0" />
             <select
               value={sortOption}
               onChange={(e) => onSortChange(e.target.value as SortOption)}
-              className="bg-transparent text-chocolate-900 font-medium focus:outline-none cursor-pointer"
+              className="bg-transparent text-chocolate-900 font-medium focus:outline-none cursor-pointer w-full text-xs"
             >
               <option value="featured">Featured / Popular</option>
               <option value="price-low">Price: Low to High</option>
